@@ -25,4 +25,4 @@ async function fetchOrder(id: string): Promise<Order> {
 }
 ```
 
-The Java version would use `CompletableFuture.allOf`. Three lookups should take about 100 ms in total, not 300 ms.
+Three lookups should take about 100 ms in total, not 300 ms.

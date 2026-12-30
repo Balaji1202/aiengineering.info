@@ -97,7 +97,7 @@ Always check `stop_reason` before parsing, as in [Your first request](info:first
 **A refusal or a question.** For an odd ticket, the model may answer "I can't determine the category from this message" instead of JSON. That's a reasonable answer to a person and a crash for your code.
 
 ```warn header="A type annotation is not a check"
-`const triage = JSON.parse(text) as Triage;` compiles, and your editor will happily autocomplete `triage.urgency`. But TypeScript types disappear at runtime (see [TypeScript for Java developers](info:typescript-for-java-devs)). If the model sent `"urgent"`, your `Triage` object holds `"urgent"`, and a `switch` over the three allowed values silently matches nothing.
+`const triage = JSON.parse(text) as Triage;` compiles, and your editor will happily autocomplete `triage.urgency`. But TypeScript types disappear at runtime (see [TypeScript essentials](info:typescript-essentials#unknown-any-and-validating-data)). If the model sent `"urgent"`, your `Triage` object holds `"urgent"`, and a `switch` over the three allowed values silently matches nothing.
 ```
 
 ## Defending in code

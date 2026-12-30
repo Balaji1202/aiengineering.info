@@ -281,7 +281,7 @@ true [
 The server's startup line appears among the client's output because the child process's stderr is passed through to your terminal by default.
 
 ```warn header="Opt into the current protocol on the client"
-The `versionNegotiation` option matters. Without it, the v2 client defaults to the older 2025 handshake for compatibility, and `getNegotiatedProtocolVersion()` reports `2025-11-25`. `mode: "auto"` asks the server with `server/discover` first and falls back to the old handshake only for servers that don't understand it. The [next article](info:mcp-client) uses this client to give the tools to Claude.
+The `versionNegotiation` option matters. Without it, the v2 client defaults to the older 2025 handshake for compatibility, and `getNegotiatedProtocolVersion()` reports `2025-11-25`. `mode: "auto"` asks the server with `server/discover` first and falls back to the old handshake only for servers that don't understand it. [Using MCP servers from your app](info:mcp-client), an optional deep dive, uses this client to give the tools to Claude.
 ```
 
 ```smart header="Use it from Claude Code"

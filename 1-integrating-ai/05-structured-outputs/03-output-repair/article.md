@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Repairing bad output
+
+This deep dive builds on [JSON output](info:json-output) and [Schemas](info:schemas). You can skip it: the baseline path only needs what Schemas already covers (check `stop_reason`, and discard and retry a `schema_enforcement_failed` response). Continue with [Images and PDFs as input](info:images-and-pdfs), and come back here when bad output becomes a real problem in your system.
 
 [Structured outputs](info:schemas) guarantee the *shape* of a finished reply. They say nothing about whether the values are right. A triage result can be perfectly valid JSON and still name an order the customer never mentioned.
 

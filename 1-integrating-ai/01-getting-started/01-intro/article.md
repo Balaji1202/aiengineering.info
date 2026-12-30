@@ -48,11 +48,13 @@ You'll do all of it by building two real systems, described below.
 
 ## Who this course is for
 
-You're a developer who knows **JavaScript or Java** and can build a REST service: you know HTTP, JSON, databases and tests. You don't need any background in AI or machine learning. If you've used a chat assistant and wondered how to build something like it into a product, you're in the right place.
+You can program in some language, and you know what an HTTP request and JSON are. Some experience with databases and tests helps. You don't need any background in AI or machine learning. If you've used a chat assistant and wondered how to build something like it into a product, you're in the right place.
 
-All examples are in **TypeScript**, because the official SDKs, the MCP reference implementation and most AI tooling ship TypeScript first, and because it's a short step from both JavaScript and Java. If you come from Java, [TypeScript for Java developers](info:typescript-for-java-devs) covers what you need.
+All examples are in **TypeScript**, because the official SDKs, the MCP reference implementation and most AI tooling ship TypeScript first. [TypeScript essentials](info:typescript-essentials) covers the part of the language the course uses.
 
 Examples call **Claude** through Anthropic's official SDK. The concepts transfer to every major provider: where OpenAI or Google Gemini differ in a way that matters, a note says so.
+
+This tutorial covers building AI into software. Deciding which problem to solve with AI, and designing the product around it, is a separate subject: [productengineering.info](https://balaji1202.github.io/productengineering.info/) covers it if you want to go further.
 
 ## How the course is organized
 

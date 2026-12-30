@@ -89,7 +89,7 @@ Never put an API key in source code.
 
 ## Writing style
 
-The tutorial is written for **developers who know JavaScript or Java but are new to AI engineering**. They can write a REST service; they don't yet know what a token, an embedding or an eval is.
+The tutorial is written for **developers who are new to AI engineering**. They can program in some language and know what an HTTP request and JSON are; they don't yet know what a token, an embedding or an eval is. Don't appeal to the reader's background ("if you know Java..."): either an earlier article covers an idea, so link it, or explain it from basic programming knowledge.
 
 - **One idea at a time.** Introduce a concept, show a small example, then explain it. Don't use a concept before the article that introduces it; if you must, link forward to it.
 - **Short sentences, plain words.** Prefer "use" to "utilize".

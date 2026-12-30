@@ -257,7 +257,7 @@ for await (const item of await client.messages.batches.results(batchId)) {
 Don't match results to inputs by position. Use `custom_id`, which is why it should be your own stable ID (here the ticket ID).
 ```
 
-A batch suits work with no one waiting: nightly reports, backfills, re-running an [eval set](info:regression-testing), classifying a month of tickets. It doesn't suit an agent loop, where each step depends on the previous answer, or anything a customer is waiting for. Results stay available for 29 days.
+A batch suits work with no one waiting: nightly reports, backfills, re-running an [eval set](info:regression-testing), classifying a month of tickets. It doesn't suit an agent loop, where each step depends on the previous answer, or anything a customer is waiting for. Results stay available for 29 days. [Batch processing](info:batch-processing) turns this into a production job that survives crashes and retries failures.
 
 ```smart header="Other providers"
 OpenAI and Gemini offer batch APIs on the same terms: a file or list of requests, results within about a day, at roughly half price. The request format differs, the idea doesn't.

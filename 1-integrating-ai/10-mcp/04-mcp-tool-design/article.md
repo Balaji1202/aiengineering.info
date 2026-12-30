@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # MCP tool design and security
+
+This deep dive builds on [MCP](info:mcp), [Building an MCP server](info:mcp-server) and [Designing tools](info:tool-design). You can skip it: the course's own tools follow the rules in Designing tools, and nothing later depends on this article. Continue with [The agent loop](info:agent-loop), and come back before you publish an MCP server or connect one you didn't write.
 
 An MCP server is an API whose main user is a model. That changes how you design it, and it changes what can go wrong. This article covers both: how to design tools an agent uses well, and how to keep a server, and the hosts that connect to it, safe.
 

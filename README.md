@@ -2,7 +2,7 @@
 
 A free, open-source tutorial for developers who want to become **applied AI systems engineers**: people who build, evaluate, secure and run LLM-powered features and agents in production.
 
-It's written for developers who already know **JavaScript or Java**. All examples are in **TypeScript**, and there's a short [TypeScript for Java developers](1-integrating-ai/01-getting-started/03-typescript-for-java-devs/article.md) article to get Java readers going.
+It assumes you can program in some language and know what an HTTP request and JSON are. All examples are in **TypeScript**, and a short [TypeScript essentials](1-integrating-ai/01-getting-started/03-typescript-essentials/article.md) article covers the part of the language the course uses.
 
 It's organized like a textbook, in three parts:
 

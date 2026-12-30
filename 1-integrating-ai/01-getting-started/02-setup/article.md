@@ -27,7 +27,7 @@ npm init -y
 npm pkg set type=module
 ```
 
-`npm init -y` creates `package.json`, the npm equivalent of `pom.xml` ([TypeScript for Java developers](info:typescript-for-java-devs#npm-for-maven-users) has a translation table). `npm pkg set type=module` tells Node to treat files as ES modules, which lets you use `import` and top-level `await`. Without it, the examples fail with a warning about loading an ES module.
+`npm init -y` creates `package.json`, the file that lists the project's dependencies and scripts ([TypeScript essentials](info:typescript-essentials#packages-with-npm) explains it). `npm pkg set type=module` tells Node to treat files as ES modules, which lets you use `import` and top-level `await`. Without it, the examples fail with a warning about loading an ES module.
 
 Now install the Claude SDK and, as development tools, the TypeScript compiler and Node's type definitions:
 
@@ -100,8 +100,8 @@ Check which credentials are active at any time:
 ant auth status
 ```
 
-```warn header="Java developers: two programs called ant"
-If you have Apache Ant installed, typing `ant` may run the Java build tool instead, and you'll see `Buildfile: build.xml does not exist!`. Run `which -a ant` to see both, and call Anthropic's by its full path (the install script prints it), for example `~/.local/bin/ant auth login`.
+```warn header="Two programs called ant"
+If Apache Ant, a build tool, is installed on your machine, typing `ant` may run it instead, and you'll see `Buildfile: build.xml does not exist!`. Run `which -a ant` to see both, and call Anthropic's by its full path (the install script prints it), for example `~/.local/bin/ant auth login`.
 ```
 
 The [CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) has other install options and details.
@@ -189,7 +189,7 @@ Don't worry about the details of the request yet; [Your first request](info:firs
 | "Your credit balance is too low" | The organization has no credit. | Add credit in the Console under Billing. Signing in again won't help. |
 | An error about a spend limit being reached | The monthly limit you set has been hit. | Raise the limit in the Console, or wait for the next month. |
 | `Warning: Failed to load the ES module ... set "type": "module"` | `package.json` has no `"type": "module"`. | `npm pkg set type=module` |
-| `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` | You used `enum` or another non-erasable feature. | See [TypeScript for Java developers](info:typescript-for-java-devs). |
+| `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` | You used `enum` or another non-erasable feature. | See [TypeScript essentials](info:typescript-essentials#running-typescript). |
 | `ERR_UNKNOWN_FILE_EXTENSION ".ts"` | Node is too old to run TypeScript. | Install Node 24 or later. |
 | `ReferenceError: __dirname is not defined` | ES modules don't have `__dirname`. | Use `import.meta.dirname`. |
 

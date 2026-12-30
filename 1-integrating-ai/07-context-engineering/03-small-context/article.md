@@ -150,7 +150,7 @@ const response = await client.beta.messages.create({
 messages.push({ role: "assistant", content: response.content });
 ```
 
-Beta features change; check the compaction and context-editing pages in the docs for current names and options before you depend on them.
+Beta features change; check the compaction and context-editing pages in the docs for current names and options before you depend on them. [Context over many turns](info:long-running-context) shows how to use both in a long-running agent.
 
 ## Know when to act
 

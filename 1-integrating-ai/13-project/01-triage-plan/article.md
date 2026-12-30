@@ -120,7 +120,7 @@ Earlier chapters used four categories (`shipping`, `returns`, `billing`, `other`
 | `normal` | A problem with an existing order, no deadline |
 | `low` | General questions |
 
-Notice the bold edge case. "I got the wrong mirror" isn't obviously damage, but the support lead wants it handled the same way: free return label, correct item or refund. If that rule only lives in someone's head, the prompt and the labels drift apart, and the eval reports a "model error" that's really a missing rule. We'll see exactly that in [the eval article](info:triage-eval).
+Notice the bold edge case. "I got the wrong mirror" isn't obviously damage, but the support lead wants it handled the same way: free return label, correct item or refund. If that rule only lives in someone's head, the prompt and the labels drift apart, and the eval reports a "model error" that's really a missing rule. We'll see exactly that in [the eval results](info:triage-eval-results).
 
 ## The data
 

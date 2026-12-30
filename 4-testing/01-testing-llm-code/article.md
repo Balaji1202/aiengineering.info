@@ -76,7 +76,7 @@ export async function classifyTicket(client: Anthropic, ticket: Ticket): Promise
 }
 ```
 
-Passing the client in is the Java habit of constructor injection, applied to a function. It costs nothing in production (`classifyTicket(new Anthropic(), ticket)`) and makes the function easy to test.
+Passing the client in as a parameter, instead of creating it inside, is called dependency injection. It costs nothing in production (`classifyTicket(new Anthropic(), ticket)`) and makes the function easy to test.
 
 ## node:test in two minutes
 
@@ -125,7 +125,7 @@ node --test
 ℹ fail 0
 ```
 
-If you come from JUnit: `test(...)` is `@Test`, `assert.equal` is `assertEquals`, and `assert.rejects` is `assertThrows` for async code. `describe`, `before` and `after` exist too when you want grouping and setup.
+`test(...)` declares one test, `assert.equal` and `assert.deepEqual` compare values, and `assert.rejects` checks that an async function throws. `describe`, `before` and `after` exist too when you want grouping and setup.
 
 These pure-function tests are the cheapest ones you'll ever write, and they catch real bugs. `parseCategory` is where a model's `"Billing."` or `"refund"` gets stopped before it becomes a queue name.
 

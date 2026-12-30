@@ -120,7 +120,7 @@ A typical result:
 
 `zodOutputFormat` converts the Zod schema to JSON Schema (adding `additionalProperties: false` and `required` for you), and `parse()` runs the reply through `JSON.parse` and then through Zod. `response.parsed_output` is typed as `Triage`, so there's no cast anywhere.
 
-If you're coming from Java, Zod plays the role of Bean Validation annotations plus Jackson: one definition gives you the type, the wire format and the runtime check.
+That's the point of Zod: one definition gives you the type, the wire format and the runtime check.
 
 ## What schemas can't express
 

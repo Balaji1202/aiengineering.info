@@ -135,7 +135,7 @@ const batch = await client.messages.batches.create({
 console.log(batch.id, batch.processing_status);
 ```
 
-Good candidates: nightly summaries, backfills over old tickets, and eval runs. A batch request is a single call, so a tool loop can't run inside it. [Long-running tasks](info:long-running-tasks) covers polling and collecting results.
+Good candidates: nightly summaries, backfills over old tickets, and eval runs. A batch request is a single call, so a tool loop can't run inside it. [Batch processing](info:batch-processing) builds a full batch job: polling, collecting results, and retrying failures.
 
 ## Then the trade-offs
 

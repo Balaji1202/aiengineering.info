@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Planning
+
+This deep dive builds on [The agent loop](info:agent-loop). You can skip it: the agents in this course are short enough that the model's own thinking sequences their steps. Continue with [Stopping conditions](info:stopping-conditions), and come back when an agent has to handle long tasks with many sub-goals.
 
 The agent from [The agent loop](info:agent-loop) never wrote down a plan. For a three-step question, it didn't need to: current Claude models think before they act and between tool calls ([Thinking and effort](info:thinking-and-effort)), and that's enough to sequence a few calls.
 

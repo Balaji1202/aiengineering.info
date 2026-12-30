@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Reading Python examples
+
+This deep dive builds on [Your first request](info:first-request). You can skip it: every example in this course is in TypeScript. Read it when you find documentation, a cookbook or a notebook that only shows Python.
 
 Most AI documentation, cookbooks, papers and blog posts show Python first. The Anthropic docs have TypeScript tabs for most pages, but sooner or later you'll find a notebook or a library README with Python only. You don't need to learn Python to use them. The SDKs for both languages are built from the same API definition, so the translation is mostly mechanical.
 
@@ -143,7 +149,7 @@ const responses = await Promise.all(
 );
 ```
 
-If you know Java, Python's blocking client is like a synchronous HTTP call, and `AsyncAnthropic` is like `CompletableFuture`-based code. TypeScript only has the second kind.
+Python's blocking client waits for each call before the next line runs; `AsyncAnthropic` returns awaitables, like the Promises in TypeScript. TypeScript only has the second kind.
 
 ## Pydantic models become Zod schemas
 

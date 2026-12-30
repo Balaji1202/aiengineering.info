@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Sandboxing
+
+This deep dive builds on [Least privilege](info:least-privilege) and [Prompt injection](info:prompt-injection). You can skip it: none of the course's agents run model-written code. Continue with [Approvals](info:approvals), and come back before you give a model a code runner.
 
 Sometimes the best tool you can give a model is a code runner. Larkspur's analysts want to ask "which products had the most damage returns last quarter?" and get a computed answer, not a guess. Models are good at writing a short script for that kind of question, and much worse at doing the arithmetic in their heads ([Model limits](info:model-limits)).
 

@@ -6,7 +6,7 @@ Larkspur Home has three AI features in the works: the support-ticket triage pipe
 
 The **Model Context Protocol (MCP)** solves this. It's an open protocol for exposing tools and data to AI applications. The orders team writes one **MCP server** that offers `get_order`. Any application that speaks MCP can connect to it, list its tools and call them, whether that application is your own code, Claude Code, Claude Desktop, or an IDE.
 
-A useful comparison for Java developers is JDBC: one standard interface, many databases behind it, and applications that don't need to know which one they're talking to. MCP does the same for "things an AI application can use".
+Think of a standard database driver interface: one interface, many databases behind it, and applications that don't need to know which one they're talking to. MCP does the same for "things an AI application can use".
 
 ## Hosts, clients and servers
 

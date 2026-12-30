@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Memory
+
+This deep dive builds on [Conversation vs task state](info:conversation-vs-task-state) and [Context over many turns](info:long-running-context). You can skip it: the returns agent keeps everything it needs in its task record and forgets customers between tasks. Continue with [Checkpoints](info:checkpoints), and come back when your product has to remember people across conversations.
 
 Maya Chen writes to Larkspur support for the third time this year. The first time, she said her building has no elevator and asked that carriers call ahead. The second time, she said she'd rather get a replacement than a refund. A good human agent would remember both. A model remembers nothing: as [the context window](info:context-window) explained, each request starts from zero, and everything the model knows comes from what you send.
 

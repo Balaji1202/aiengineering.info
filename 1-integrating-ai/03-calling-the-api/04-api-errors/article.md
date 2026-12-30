@@ -57,7 +57,7 @@ The SDK turns each status into its own exception class, all under `Anthropic`. T
   - `Anthropic.InternalServerError` (any status 500 or above), with subclasses such as `OverloadedError` (529) and `GatewayTimeoutError` (504).
   - `Anthropic.APIConnectionError`: no response at all (network failure, DNS, connection reset). Its subclass `APIConnectionTimeoutError` means the request timed out.
 
-Because subclasses are also instances of their parents, check from the **most specific class to the most general**, just as you'd order `catch` blocks in Java:
+Because subclasses are also instances of their parents, check from the **most specific class to the most general**; otherwise the general check matches first and the specific one never runs:
 
 ```ts
 import Anthropic from "@anthropic-ai/sdk";

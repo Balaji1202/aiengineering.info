@@ -2,7 +2,7 @@
 
 This is the last project of the tutorial. We'll build an agent that handles a Larkspur Home return request from the customer's email to the refund, and we'll build it the way you'd build it for production: with checkpoints, idempotent side effects, a manager approval step, defenses against prompt injection, tracing, cost tracking, and evals that run in CI.
 
-Almost every chapter of Part 2 shows up here. This article is the plan: what the agent must do, which tools it gets and what each tool is allowed to do, the states a task moves through, what can go wrong, and what we'll measure. [Build the returns agent](info:agent-build) writes the code, and [Ship the returns agent](info:agent-ship) adds evals, CI and the operations side.
+Almost every chapter of Part 2 shows up here. This article is the plan: what the agent must do, which tools it gets and what each tool is allowed to do, the states a task moves through, what can go wrong, and what we'll measure. [Build the returns agent](info:agent-build) and the three articles after it write the code, and [Ship the returns agent](info:agent-ship) and [Run it in production](info:agent-operate) add evals, CI and the operations side.
 
 Planning first is not ceremony. Most of the decisions that make an agent safe are made before any prompt is written: which actions exist at all, who can trigger them, and what happens when the process dies halfway.
 
@@ -58,7 +58,7 @@ Functional requirements are the six steps above. The non-functional ones are wha
 - **Every step is visible.** Each model call and tool call is a span with its tokens, cost and result ([tracing](info:tracing), [cost tracking](info:cost-latency-tracking)).
 - **Changes are tested.** A regression eval runs in CI before prompt or tool changes are merged ([regression testing](info:regression-testing)).
 
-Out of scope for this version: exchanges, partial-quantity returns, and the inbox integration itself. The tasks at the end of [the build article](info:agent-build) add some of them.
+Out of scope for this version: exchanges, partial-quantity returns, and the inbox integration itself. A task in [the tools article](info:agent-tools) adds partial-quantity returns.
 
 ## Tools and their permissions
 

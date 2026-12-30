@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Using MCP servers from your app
+
+This deep dive builds on [Building an MCP server](info:mcp-server). You can skip it: nothing later in the course needs an MCP client, because the agents call their own tools directly. Continue with [The agent loop](info:agent-loop), and come back when you want to give Claude the tools of an MCP server.
 
 In the [previous article](info:mcp-server) we built the `larkspur-orders` server and called it from a test client. Now we make it useful: connect to it from a Larkspur support assistant, hand its tools to Claude, and run [the tool loop](info:tool-loop) with MCP doing the tool execution.
 

@@ -47,7 +47,7 @@ if (!result.ok) {
 }
 ```
 
-`Reservation` is a discriminated union on `ok`. Inside `if (!result.ok)`, TypeScript knows `retryAfterMs` exists; outside, reading it is a compile error. That's the same narrowing you use on content blocks ([TypeScript for Java developers](info:typescript-for-java-devs)).
+`Reservation` is a discriminated union on `ok`. Inside `if (!result.ok)`, TypeScript knows `retryAfterMs` exists; outside, reading it is a compile error. That's the same narrowing you use on content blocks ([TypeScript essentials](info:typescript-essentials#discriminated-unions-and-narrowing)).
 
 Round the header *up* (`Math.ceil`): a client that retries a fraction of a second early just gets another 429.
 

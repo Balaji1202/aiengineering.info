@@ -1,4 +1,10 @@
+deep: true
+
+---
+
 # Multi-agent systems
+
+This deep dive builds on [Workflows vs agents](info:workflows-vs-agents) and [Workflow patterns](info:workflow-patterns). You can skip it: the course's project is a single agent, and most production systems should be. Continue with [Plan the returns agent](info:agent-plan), and come back when one agent's context really can't hold the job.
 
 A multi-agent system is several agents working on one task: usually a lead agent that delegates pieces of work to **subagents**, each running its own loop with its own context, and combines what they report. It's the most powerful design in this chapter and the easiest to overuse. This article covers what it buys, what it costs, and how to build the simple version.
 

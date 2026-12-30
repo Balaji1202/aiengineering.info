@@ -203,7 +203,7 @@ These are deterministic tests of *your* code. They run in milliseconds, cost not
 - **The output has the right shape.** If the agent's final answer feeds another system, ask for it as [structured output](info:schemas), or give the agent a `finish` tool whose input schema is the result you need, and treat a call to `finish` as the only way to complete.
 - **The result is consistent with the facts.** A reply that promises a refund must match a refund the tools actually issued.
 
-When a check fails, you have the same options as with plans: send the model a specific message about what's missing and let it continue (once or twice), or stop with a status that sends the task to a human.
+When a check fails, you have two options: send the model a specific message about what's missing and let it continue (once or twice), or stop with a status that sends the task to a human.
 
 ```smart header="Task budgets"
 The Claude API has a beta feature called **task budgets**: you tell the model how many tokens it has for the whole agentic task, and it sees a running countdown and paces itself, wrapping up as the budget runs low. It's advisory, a target the model knows about, not a hard cap, so it complements your harness limits instead of replacing them. Check the [API docs](https://platform.claude.com/docs) for the current beta header, minimum budget, and supported models.
