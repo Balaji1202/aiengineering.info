@@ -1,0 +1,6 @@
+1. **Both.** The model needs the email to do the work. The task record keeps a reference to it (a ticket ID, or the email stored once in your ticket system) so you can always see what the request was.
+2. **Both.** The model sees it as a `tool_result` and may mention it in the reply. The task record stores it because the warehouse and the customer's tracking page need it, and it must survive any trimming of the conversation.
+3. **Conversation.** It's part of what was said. If you need to keep the outcome, record it as task state in structured form (`status: "rejected"`, reason `final_sale`), not as the model's prose.
+4. **Both**, and the task record is the source of truth. Record the amount returned by the payment system, not the amount the model mentioned.
+5. **Task record.** An approval is a business fact with an audit trail (who, when). The model can be told about it in the next turn ("The refund was approved"), but the approval itself comes from your approval system, never from text in the conversation. [Approvals](info:approvals) builds this.
+6. **Conversation**, usually. A plan helps the model stay on track within the task. If you want to show progress in a UI, derive it from the task status, which reflects what actually happened rather than what was planned.

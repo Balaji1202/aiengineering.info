@@ -1,0 +1,6 @@
+1. **`R-2207:refund`**. One return, one refund. If the business ever allows several partial refunds per return, the key needs a part that tells them apart, such as `R-2207:refund:1`, decided and saved *before* the call, not generated during it.
+2. **No key needed.** A read changes nothing, so repeating it is harmless.
+3. **`R-2207:email:refund_sent`**. The task plus the kind of message. A repeat attempt returns the saved result instead of a second email.
+4. **`R-2207:email:ship_reminder:2026-12-31`** (the date of the scheduled reminder). Each reminder is a separate intent, so it needs its own key, but a retry of the *same* reminder must reuse it. The date the reminder was scheduled for, not the time the code happens to run, is what stays stable.
+5. **The ticket ID, `T-5512`**, or a key the ticket system sends with the request. If the ticket system retries the call after a timeout, the second request finds the existing task and returns it, instead of creating a second return task.
+6. **Broken.** `Date.now()` is different on every attempt, so the key never matches a previous one, and every retry refunds again. A key must be derived from the intent (which return, which action), never from when or how many times you tried.

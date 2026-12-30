@@ -1,0 +1,6 @@
+- **Keep** `larkspur.task.id`, `larkspur.order.id`, `larkspur.refund.amount` and `larkspur.prompt.version`. They're the things you'll filter by: "show me all tasks for this order", "refunds over $100", "did `returns-v7` fail more often than `returns-v6`?". An order ID is an internal key, not personal data on its own.
+- **Change** `larkspur.customer.email` to `larkspur.customer.id = "cust_8812"`. An opaque key still lets you find all of Maya's tasks, and anyone allowed to see her email can look it up in your database. The tracing backend never stores it.
+- **Drop** `larkspur.customer.message`. It's free text written by the customer and can contain anything: addresses, phone numbers, card numbers. If you need message content for debugging, keep it in your own database with its own retention rules, or use the SDK's content mode only in an environment where that is acceptable.
+- **Drop** `larkspur.started_at`. Every span already has a start time.
+
+Useful additions: the task's **outcome** (`refunded`, `escalated`, `failed`), set just before the span ends, and the **number of turns**. Together they answer "how many tasks end in escalation, and do they take more turns?" without opening a single trace.

@@ -1,0 +1,7 @@
+1. **The model is called again.** Nothing was saved for this turn, so the resumed agent starts the turn over. The model may ask for the same tools or slightly different ones, with new IDs; either way, no tool had run, so nothing is duplicated. Cost: one extra model call.
+
+2. **The model is not called again.** The last checkpoint ends with the model's `tool_use` blocks, so `pendingToolUses` returns both, and the agent runs them. Neither had run before, so each runs once. No duplicates.
+
+3. **Only `send_email` actually runs.** Both tool calls are still pending in the checkpoint, so the agent runs both through `runOnce`. For `create_return_label`, the key `R-2207:<tool_use id>` is `done`, and `runOnce` returns the saved label without calling the shipping service. `send_email` has no key yet, so it runs. One label, one email.
+
+4. **Maya may get the email twice.** The key for `send_email` is `started` but not `done`, so `runOnce` runs the action again. Whether the email service sends a second copy depends on that service: if it accepts an idempotency key (pass it the one `runOnce` gives the action), it won't; if it doesn't, it will. This is the remaining gap from [Idempotency](info:idempotency). For an email, a rare duplicate is usually acceptable. For `issue_refund`, the payment provider's idempotency key is what makes this case safe, which is why a tool that moves money must pass one.

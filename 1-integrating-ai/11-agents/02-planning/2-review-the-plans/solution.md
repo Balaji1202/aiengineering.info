@@ -1,0 +1,5 @@
+**Plan A is better.** Its steps are at the level of the task's sub-goals: one per thing Sam needs, plus the lookup they depend on. Each step has a clear "done" state, and the plan covers *both* of Sam's issues, which is exactly what a plan is for: not forgetting the second request.
+
+**Plan B** is a list of mechanical actions. "Read the task", "Think about what Sam wants" and "Parse the order JSON" aren't actions at all. It's longer (8 steps, our code's maximum), so every update costs more tokens. And it misses the duplicate charge entirely, even though it has more steps. Detail isn't coverage.
+
+**What Plan A is missing:** the agent has no tool for payment records (only `get_order`, `search_policy` and `days_since`). Step 3 can't be done. A good agent finds out when it tries, marks the step skipped, and tells Sam the billing question is being passed to the billing team. A better system notices this gap *before* it reaches a customer: an eval case with a billing question would show the agent either making something up or handing it off correctly ([A first eval](info:first-eval)), and [Escalation](info:escalation) covers handing off to a human.

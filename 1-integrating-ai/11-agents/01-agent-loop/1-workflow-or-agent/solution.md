@@ -1,0 +1,6 @@
+1. **Workflow.** The steps are identical for every review: one model call each, probably as a [batch](info:long-running-tasks). Nothing to decide.
+2. **Agent.** You can't predict which tools a question needs: one question needs the order, the refund log and the label history; the next needs only the policy.
+3. **Workflow.** The steps are fixed and known. You can write them in code, test each one separately and run them cheaply. If the order ID is missing, your code decides what happens (for example, a "needs info" queue). This is Project 1, [the triage pipeline](info:triage-plan).
+4. **Agent**, with guardrails. The path really does vary: look up orders by email when there's no ID, handle damaged items differently, stop for approval on big refunds. But the risky steps (refunds, emails) stay under code-enforced rules and human approval. This is Project 2, [the returns agent](info:agent-plan).
+
+A pattern worth noticing: the decision isn't about how *important* or *hard* the task is, but about whether you can write down the steps. When you can, a workflow is cheaper, faster and easier to test. [Workflows vs agents](info:workflows-vs-agents) adds cost of error and value per task to the decision.
