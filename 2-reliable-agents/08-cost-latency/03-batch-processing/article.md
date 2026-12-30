@@ -28,14 +28,15 @@ per ticket:   900 × $4/M + 150 × $20/M  = $0.0066
 40,000 tickets, as a batch:              $132
 ```
 
-The system prompt is the same in every request, so you can mark it for caching as usual. Requests in a batch run in parallel and in no fixed order, so you get fewer cache hits than in a sequential loop; treat whatever you get as a bonus, and measure it from `usage`.
+The system prompt is the same in every request, so you can mark it for caching as usual, with the identical `cache_control` block in every request. Requests in a batch run in parallel and in no fixed order, so cache hits are best-effort: the docs report hit rates anywhere from 30% to 98% depending on traffic. A batch can run longer than the default 5-minute cache lifetime, so the docs suggest the 1-hour cache duration for shared context. Treat whatever you get as a bonus, and measure it from `usage`.
 
 ## Limits
 
 - Up to **100,000 requests** or **256 MB** per batch, whichever comes first.
 - Most batches end within an hour. A batch that hasn't finished after **24 hours** ends anyway, and its unfinished requests come back as `expired`.
 - Results stay available for **29 days** after the batch was created.
-- Each request takes the same `params` as `messages.create`, with a few exceptions: no `stream`, no `speed`, no `fallbacks`.
+- Each request takes the same `params` as `messages.create`, with a few exceptions that fail validation: no `stream`, no `speed` (fast mode), no `fallbacks`, no `max_tokens: 0`, and no async tools.
+- You aren't billed for requests that come back `errored`, `canceled` or `expired`.
 
 Batches have their own rate limits, separate from your normal Messages limits, so a large backfill doesn't slow down the live triage pipeline. Check the current numbers in the docs before you plan a very large job.
 
@@ -66,7 +67,7 @@ export function classifyRequest(ticket: Ticket): Anthropic.Messages.BatchCreateP
 }
 ```
 
-Structured outputs work in a batch just as in a single call ([Schemas](info:schemas)). The difference is on the way back: there's no `messages.parse` to hand you a typed object, so we'll parse the text ourselves.
+Structured outputs work in a batch just as in a single call ([Schemas](info:schemas)): Anthropic's structured-outputs docs list batch processing as a compatible feature, and `zodOutputFormat` just fills in `output_config.format` with a JSON schema. The difference is on the way back: there's no `messages.parse` to hand you a typed object, so we'll parse the text ourselves.
 
 Use an ID you already have as `custom_id`, such as the ticket ID. It must be unique within the batch, and it's the only link between a result and the thing it's about.
 

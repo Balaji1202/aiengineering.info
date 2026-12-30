@@ -172,7 +172,7 @@ A typical result, for a banking app screenshot:
 }
 ```
 
-Two identical charges, no order ID: useful to the triage step. "Describe only what is visible" and nullable fields keep the model from filling gaps with guesses. Images can be JPEG, PNG, GIF, or WebP; set `media_type` to match.
+Two identical charges, no order ID: useful to the triage step. "Describe only what is visible" and nullable fields keep the model from filling gaps with guesses. Images can be JPEG, PNG, GIF, or WebP; set `media_type` to match. An animated GIF is read as its first frame only.
 
 Photos of damage are harder. The model can say a table leg looks split; it can't tell whether that happened in shipping, or whether the photo shows the item that was ordered. Use it to describe the photo for the person who decides, not to approve refunds.
 
@@ -221,9 +221,9 @@ Uploading saves bandwidth, not tokens: the content is billed as input every time
 
 Files are tokens, and they are big ones.
 
-- **Images** cost about `(width / 28) × (height / 28)` tokens. A 1280×720 screenshot is about 1,200 tokens. Larger images are scaled down before the model sees them, to at most 2,576 pixels on the long edge and about 4,800 tokens on current models, so a 12-megapixel phone photo costs about as much as a large screenshot. Scale photos down yourself if you don't need the detail.
-- **PDFs** are sent to the model page by page, as the extracted text *and* an image of each page, so the model can read tables and charts. A page typically costs a few thousand tokens. A 40-page contract can cost more than a hundred support emails.
-- **Limits:** a request can be at most 32 MB, and a PDF at most 600 pages (100 on models with a 200K-token context window).
+- **Images** cost `ceil(width / 28) × ceil(height / 28)` tokens: the model reads them in 28×28-pixel patches. A 1280×720 screenshot is 46 × 26 = 1,196 tokens. Larger images are scaled down first, keeping their shape, until they fit the model's limits. On Claude 4.7 and later models that's 2,576 pixels on the long edge and 4,784 tokens; on older models (Claude Opus 4.6, Sonnet 4.6, Haiku 4.5) it's 1,568 pixels and 1,568 tokens. So on a current model a 12-megapixel phone photo costs about 4,740 tokens, close to the cap and nearly twice a 1920×1080 screenshot (2,691). Scale photos down yourself if you don't need the detail.
+- **PDFs** are sent to the model page by page, as the extracted text *and* an image of each page, so the model can read tables and charts. The text typically costs 1,500 to 3,000 tokens a page depending on how dense it is, and the page image up to 1,568 more (page images are held to the smaller limit on every model). A 40-page contract can cost more than a hundred support emails.
+- **Limits:** a request can be at most 128 MB on the Claude API (other platforms set lower limits), and hold at most 600 PDF pages, or 100 when the model's context window is under 1M tokens. Password-protected or encrypted PDFs aren't supported, and a dense PDF can fill the context window before it reaches the page limit. Each image can be up to 10 MB (5 MB on Amazon Bedrock) and 8000×8000 pixels; a request with more than 20 images applies a stricter size limit to each one, so keep them under 3,000 pixels a side.
 
 Don't estimate PDF costs; count them before you send a batch of them:
 
@@ -313,6 +313,6 @@ OpenAI and Gemini also accept images and PDFs in the same request as text, with 
 - Tell the model to copy values as printed, and make fields nullable when they may be missing.
 - Check extracted numbers in code: line items against subtotal, subtotal plus tax against total, in whole cents, and against your own records.
 - Use base64 for one-off files, URLs for public ones, and the Files API for files you send many times. Uploading saves bandwidth, not tokens.
-- Images cost up to about 4,800 tokens each and PDF pages a few thousand; count with `countTokens` before you process a batch.
+- On current models an image costs at most 4,784 tokens, and a PDF page roughly 1,500 to 3,000 text tokens plus up to 1,568 for its image; count with `countTokens` before you process a batch.
 - Turn on citations for answers a person will verify; they can't be combined with structured outputs.
 - Treat every file as untrusted input.
